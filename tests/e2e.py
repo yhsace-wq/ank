@@ -54,7 +54,7 @@ with sync_playwright() as p:
     unlocked = False
     wrong_done = False
     for i in range(15):
-        page.wait_for_selector(".options button, form input[type=text], [data-act=show], .unlocked", timeout=10000)
+        page.wait_for_selector(".options button:not([disabled]), form input[type=text], [data-act=show], .unlocked", timeout=10000)
         if page.locator(".unlocked").count():
             unlocked = True; break
         if page.locator(".options button").count():

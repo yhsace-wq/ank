@@ -1,0 +1,12 @@
+// ── Edit these two lines, then open StudyGate.xcodeproj ──────────────────
+// Your Team ID: developer.apple.com/account › Membership details (10 characters).
+DEVELOPMENT_TEAM = YOURTEAMID
+// Any reverse-domain prefix that's yours, e.g. com.sachin
+BUNDLE_PREFIX = com.example
+// ─────────────────────────────────────────────────────────────────────────
+
+APP_GROUP = group.$(BUNDLE_PREFIX).studygate
+CODE_SIGN_STYLE = Automatic
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+SWIFT_VERSION = 5.0
+TARGETED_DEVICE_FAMILY = 1

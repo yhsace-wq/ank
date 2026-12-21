@@ -1,0 +1,680 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0C6C4FF56A17C02C2014781D /* StudyWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 519C04FE7E5696D41A65A441 /* StudyWebView.swift */; };
+		0E0E5AE1E4F629E5A0AD80DC /* BlockStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E6BE8DEE2560D8108BECC5 /* BlockStore.swift */; };
+		17EC83279D027013D05CC71A /* ShieldActionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5715A9085438A2CCB4C9A9DB /* ShieldActionHandler.swift */; };
+		2730EBB06F5317E052151459 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEC686C0171D3049A5E82F01 /* RootView.swift */; };
+		2BEAB816FC7CB74B86E467EB /* ShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0CAAD903C650E380A44026D5 /* ShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		41000FFF6A7B2FB459A9B5CE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0B8C24A91E86546F509B1A03 /* Assets.xcassets */; };
+		45BD621D2761516082C6740F /* StudyGateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2B6BB00A218E40A78ADA61 /* StudyGateApp.swift */; };
+		537FC6981856C3B0D0DF81A8 /* ShieldConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D4E795AC261534A86DBE3BB /* ShieldConfig.swift */; };
+		5F63C8AEA99BFE45D6CC62A0 /* ActivityMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D264E257553EF93EE7F2FF70 /* ActivityMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8E860054F1204105069B5CAE /* ActivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 971C31F87BC5623EE0E87810 /* ActivityMonitor.swift */; };
+		B0A25C0E87F83776CBB8D5B5 /* BlockStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E6BE8DEE2560D8108BECC5 /* BlockStore.swift */; };
+		D314D2B88F191A38D08F26C2 /* BlockStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E6BE8DEE2560D8108BECC5 /* BlockStore.swift */; };
+		E3EE59A9E53C2F84B5B0038D /* LockSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 156BDA939F760819189ABF5F /* LockSettingsView.swift */; };
+		E425F10704A2940812260249 /* BlockStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E6BE8DEE2560D8108BECC5 /* BlockStore.swift */; };
+		EB0B9C08DDAB6B011E17A4A1 /* ShieldConfig.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C9743A569195868DDCECE1A5 /* ShieldConfig.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FA2BD6FEBED65119F4B7B7E1 /* web in Resources */ = {isa = PBXBuildFile; fileRef = 6D37C07962C75C4B22112C29 /* web */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6D7E4CC4037AD42DFD82977E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7C8FFB03BC57B7875A31059 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3C5688AE200AB8160313162D;
+			remoteInfo = ShieldConfig;
+		};
+		7FBDDFC66E83BBE78C990ABF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7C8FFB03BC57B7875A31059 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0E6B4E408DAEE332DFFF6992;
+			remoteInfo = ShieldAction;
+		};
+		CE91BCA12F376BE7DFABA3EA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7C8FFB03BC57B7875A31059 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5884D3A4CEF78A149B82B3FC;
+			remoteInfo = ActivityMonitor;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		02A1AE36C0815D27716521C4 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				EB0B9C08DDAB6B011E17A4A1 /* ShieldConfig.appex in Embed Foundation Extensions */,
+				2BEAB816FC7CB74B86E467EB /* ShieldAction.appex in Embed Foundation Extensions */,
+				5F63C8AEA99BFE45D6CC62A0 /* ActivityMonitor.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0B8C24A91E86546F509B1A03 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0CAAD903C650E380A44026D5 /* ShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		156BDA939F760819189ABF5F /* LockSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockSettingsView.swift; sourceTree = "<group>"; };
+		1B2B6BB00A218E40A78ADA61 /* StudyGateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyGateApp.swift; sourceTree = "<group>"; };
+		1D8B260DE368849329747D2E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		354A0FEBF3EBEF796FB11C5C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		360B1684EF93CDE069BE3C9F /* ActivityMonitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ActivityMonitor.entitlements; sourceTree = "<group>"; };
+		3EA4982F4828641460BF8DA3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		519C04FE7E5696D41A65A441 /* StudyWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyWebView.swift; sourceTree = "<group>"; };
+		5715A9085438A2CCB4C9A9DB /* ShieldActionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldActionHandler.swift; sourceTree = "<group>"; };
+		6D37C07962C75C4B22112C29 /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = web; path = ../web; sourceTree = SOURCE_ROOT; };
+		7F4D1921D9014EADF61696A8 /* StudyGate.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StudyGate.entitlements; sourceTree = "<group>"; };
+		85ED8B397984BAC49B1B705F /* ShieldAction.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShieldAction.entitlements; sourceTree = "<group>"; };
+		8D4E795AC261534A86DBE3BB /* ShieldConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldConfig.swift; sourceTree = "<group>"; };
+		971C31F87BC5623EE0E87810 /* ActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityMonitor.swift; sourceTree = "<group>"; };
+		A3E6BE8DEE2560D8108BECC5 /* BlockStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockStore.swift; sourceTree = "<group>"; };
+		A93B2A545CE332A1069064A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AEC686C0171D3049A5E82F01 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		AF47F13CD815BFA8FB0C1DAB /* StudyGate.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StudyGate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C9743A569195868DDCECE1A5 /* ShieldConfig.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShieldConfig.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D264E257553EF93EE7F2FF70 /* ActivityMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ActivityMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E191075DD47713E66C2283C9 /* ShieldConfig.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShieldConfig.entitlements; sourceTree = "<group>"; };
+		DCF8D8DE1276AD1D3583963F /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2BDFE8A129CA596163563919 = {
+			isa = PBXGroup;
+			children = (
+				9A295F0CC2A4B42B086C25F1 /* ActivityMonitor */,
+				B6884BED7ED95735264562B7 /* repo */,
+				C2EEE29E240F9388BCC22EC2 /* Shared */,
+				B8E1361FEBC7B9AD39C2152D /* ShieldAction */,
+				C511148D58177399CD49FB10 /* ShieldConfig */,
+				B49A151323E0D12EE27397E5 /* StudyGate */,
+				AA6C9F3E6DC405505FA5553D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9A295F0CC2A4B42B086C25F1 /* ActivityMonitor */ = {
+			isa = PBXGroup;
+			children = (
+				360B1684EF93CDE069BE3C9F /* ActivityMonitor.entitlements */,
+				971C31F87BC5623EE0E87810 /* ActivityMonitor.swift */,
+				A93B2A545CE332A1069064A5 /* Info.plist */,
+			);
+			path = ActivityMonitor;
+			sourceTree = "<group>";
+		};
+		AA6C9F3E6DC405505FA5553D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D264E257553EF93EE7F2FF70 /* ActivityMonitor.appex */,
+				0CAAD903C650E380A44026D5 /* ShieldAction.appex */,
+				C9743A569195868DDCECE1A5 /* ShieldConfig.appex */,
+				AF47F13CD815BFA8FB0C1DAB /* StudyGate.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B49A151323E0D12EE27397E5 /* StudyGate */ = {
+			isa = PBXGroup;
+			children = (
+				0B8C24A91E86546F509B1A03 /* Assets.xcassets */,
+				1D8B260DE368849329747D2E /* Info.plist */,
+				156BDA939F760819189ABF5F /* LockSettingsView.swift */,
+				AEC686C0171D3049A5E82F01 /* RootView.swift */,
+				7F4D1921D9014EADF61696A8 /* StudyGate.entitlements */,
+				1B2B6BB00A218E40A78ADA61 /* StudyGateApp.swift */,
+				519C04FE7E5696D41A65A441 /* StudyWebView.swift */,
+			);
+			path = StudyGate;
+			sourceTree = "<group>";
+		};
+		B6884BED7ED95735264562B7 /* repo */ = {
+			isa = PBXGroup;
+			children = (
+				6D37C07962C75C4B22112C29 /* web */,
+			);
+			name = repo;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		B8E1361FEBC7B9AD39C2152D /* ShieldAction */ = {
+			isa = PBXGroup;
+			children = (
+				354A0FEBF3EBEF796FB11C5C /* Info.plist */,
+				85ED8B397984BAC49B1B705F /* ShieldAction.entitlements */,
+				5715A9085438A2CCB4C9A9DB /* ShieldActionHandler.swift */,
+			);
+			path = ShieldAction;
+			sourceTree = "<group>";
+		};
+		C2EEE29E240F9388BCC22EC2 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A3E6BE8DEE2560D8108BECC5 /* BlockStore.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C511148D58177399CD49FB10 /* ShieldConfig */ = {
+			isa = PBXGroup;
+			children = (
+				3EA4982F4828641460BF8DA3 /* Info.plist */,
+				E191075DD47713E66C2283C9 /* ShieldConfig.entitlements */,
+				8D4E795AC261534A86DBE3BB /* ShieldConfig.swift */,
+			);
+			path = ShieldConfig;
+			sourceTree = "<group>";
+		};
+		3D7084B68DDEBF9E572C2C40 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				DCF8D8DE1276AD1D3583963F /* Config.xcconfig */,
+			);
+			name = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E6B4E408DAEE332DFFF6992 /* ShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E56763FDC86E3B0555CFA42B /* Build configuration list for PBXNativeTarget "ShieldAction" */;
+			buildPhases = (
+				1767CB15A46C91D583745167 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShieldAction;
+			packageProductDependencies = (
+			);
+			productName = ShieldAction;
+			productReference = 0CAAD903C650E380A44026D5 /* ShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3C5688AE200AB8160313162D /* ShieldConfig */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 70A24873D3D04FC6885C155F /* Build configuration list for PBXNativeTarget "ShieldConfig" */;
+			buildPhases = (
+				A856E6A4CC652763FBBCE07B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShieldConfig;
+			packageProductDependencies = (
+			);
+			productName = ShieldConfig;
+			productReference = C9743A569195868DDCECE1A5 /* ShieldConfig.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5884D3A4CEF78A149B82B3FC /* ActivityMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B8C03529331D5B422F4135F1 /* Build configuration list for PBXNativeTarget "ActivityMonitor" */;
+			buildPhases = (
+				28C0735DDF4EBD396155E108 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ActivityMonitor;
+			packageProductDependencies = (
+			);
+			productName = ActivityMonitor;
+			productReference = D264E257553EF93EE7F2FF70 /* ActivityMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		78EA2875285285DBC1667854 /* StudyGate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 41DC3A019E1B13956BE5E130 /* Build configuration list for PBXNativeTarget "StudyGate" */;
+			buildPhases = (
+				3BA08704BC338CA60D8560AA /* Sources */,
+				93EB13078B6BF82918728F79 /* Resources */,
+				02A1AE36C0815D27716521C4 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E6E1C9F7F5A7123EBBDD1688 /* PBXTargetDependency */,
+				05BB6D975C13D623323DE154 /* PBXTargetDependency */,
+				E7970CFB6F89C2F24FF25125 /* PBXTargetDependency */,
+			);
+			name = StudyGate;
+			packageProductDependencies = (
+			);
+			productName = StudyGate;
+			productReference = AF47F13CD815BFA8FB0C1DAB /* StudyGate.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B7C8FFB03BC57B7875A31059 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0E6B4E408DAEE332DFFF6992 = {
+						DevelopmentTeam = YOURTEAMID;
+						ProvisioningStyle = Automatic;
+					};
+					3C5688AE200AB8160313162D = {
+						DevelopmentTeam = YOURTEAMID;
+						ProvisioningStyle = Automatic;
+					};
+					5884D3A4CEF78A149B82B3FC = {
+						DevelopmentTeam = YOURTEAMID;
+						ProvisioningStyle = Automatic;
+					};
+					78EA2875285285DBC1667854 = {
+						DevelopmentTeam = YOURTEAMID;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0D924BEFA175018010978E5D /* Build configuration list for PBXProject "StudyGate" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2BDFE8A129CA596163563919;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AA6C9F3E6DC405505FA5553D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				78EA2875285285DBC1667854 /* StudyGate */,
+				3C5688AE200AB8160313162D /* ShieldConfig */,
+				0E6B4E408DAEE332DFFF6992 /* ShieldAction */,
+				5884D3A4CEF78A149B82B3FC /* ActivityMonitor */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		93EB13078B6BF82918728F79 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41000FFF6A7B2FB459A9B5CE /* Assets.xcassets in Resources */,
+				FA2BD6FEBED65119F4B7B7E1 /* web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1767CB15A46C91D583745167 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0A25C0E87F83776CBB8D5B5 /* BlockStore.swift in Sources */,
+				17EC83279D027013D05CC71A /* ShieldActionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		28C0735DDF4EBD396155E108 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E860054F1204105069B5CAE /* ActivityMonitor.swift in Sources */,
+				D314D2B88F191A38D08F26C2 /* BlockStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3BA08704BC338CA60D8560AA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E425F10704A2940812260249 /* BlockStore.swift in Sources */,
+				E3EE59A9E53C2F84B5B0038D /* LockSettingsView.swift in Sources */,
+				2730EBB06F5317E052151459 /* RootView.swift in Sources */,
+				45BD621D2761516082C6740F /* StudyGateApp.swift in Sources */,
+				0C6C4FF56A17C02C2014781D /* StudyWebView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A856E6A4CC652763FBBCE07B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E0E5AE1E4F629E5A0AD80DC /* BlockStore.swift in Sources */,
+				537FC6981856C3B0D0DF81A8 /* ShieldConfig.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		05BB6D975C13D623323DE154 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0E6B4E408DAEE332DFFF6992 /* ShieldAction */;
+			targetProxy = 7FBDDFC66E83BBE78C990ABF /* PBXContainerItemProxy */;
+		};
+		E6E1C9F7F5A7123EBBDD1688 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3C5688AE200AB8160313162D /* ShieldConfig */;
+			targetProxy = 6D7E4CC4037AD42DFD82977E /* PBXContainerItemProxy */;
+		};
+		E7970CFB6F89C2F24FF25125 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5884D3A4CEF78A149B82B3FC /* ActivityMonitor */;
+			targetProxy = CE91BCA12F376BE7DFABA3EA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0DA90EAE22C91672F7E0960A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShieldAction/ShieldAction.entitlements;
+				INFOPLIST_FILE = ShieldAction/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).studygate.shieldaction";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		19E8953C56E64B0B167578AA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShieldConfig/ShieldConfig.entitlements;
+				INFOPLIST_FILE = ShieldConfig/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).studygate.shieldconfig";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		29CF31AF94631222BC47632B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ActivityMonitor/ActivityMonitor.entitlements;
+				INFOPLIST_FILE = ActivityMonitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).studygate.monitor";
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		32FA4119661A10475036C29C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ActivityMonitor/ActivityMonitor.entitlements;
+				INFOPLIST_FILE = ActivityMonitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).studygate.monitor";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		42D925ED830EA47C6009DB2D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShieldAction/ShieldAction.entitlements;
+				INFOPLIST_FILE = ShieldAction/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).studygate.shieldaction";
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		5234E8A1AACAB8FBF19DDE37 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = StudyGate/StudyGate.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = StudyGate/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).studygate";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		54EC7384BC742DE958BB5F06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DCF8D8DE1276AD1D3583963F /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		71DC2F461296A0BA687F310C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShieldConfig/ShieldConfig.entitlements;
+				INFOPLIST_FILE = ShieldConfig/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).studygate.shieldconfig";
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		E2FF4308D1970513A7D648B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DCF8D8DE1276AD1D3583963F /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F0F03C1801727A731D48EAF5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = StudyGate/StudyGate.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = StudyGate/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).studygate";
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D924BEFA175018010978E5D /* Build configuration list for PBXProject "StudyGate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2FF4308D1970513A7D648B8 /* Debug */,
+				54EC7384BC742DE958BB5F06 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		41DC3A019E1B13956BE5E130 /* Build configuration list for PBXNativeTarget "StudyGate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5234E8A1AACAB8FBF19DDE37 /* Debug */,
+				F0F03C1801727A731D48EAF5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		70A24873D3D04FC6885C155F /* Build configuration list for PBXNativeTarget "ShieldConfig" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				19E8953C56E64B0B167578AA /* Debug */,
+				71DC2F461296A0BA687F310C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B8C03529331D5B422F4135F1 /* Build configuration list for PBXNativeTarget "ActivityMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32FA4119661A10475036C29C /* Debug */,
+				29CF31AF94631222BC47632B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E56763FDC86E3B0555CFA42B /* Build configuration list for PBXNativeTarget "ShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0DA90EAE22C91672F7E0960A /* Debug */,
+				42D925ED830EA47C6009DB2D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B7C8FFB03BC57B7875A31059 /* Project object */;
+}

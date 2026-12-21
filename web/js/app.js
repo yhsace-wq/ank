@@ -5,6 +5,12 @@ import { grade, previewIntervals, Rating } from './sched.js';
 
 const root = document.getElementById('view');
 
+// Inside the native iPhone app, the lock is handled by Screen Time instead of Shortcuts.
+const NATIVE = Boolean(window.webkit?.messageHandlers?.gate);
+function native(msg) {
+  if (NATIVE) window.webkit.messageHandlers.gate.postMessage(msg);
+}
+
 const DEFAULTS = {
   unlockMinutes: 5,
   requiredCorrect: 1,
@@ -336,7 +342,7 @@ async function pageHome(_params, view) {
     ${st.accuracy !== null ? `<p class="muted small" style="text-align:center">${st.accuracy}% correct today</p>` : ''}
     <a class="btn primary block" href="#/study" style="margin-top:12px">Study now${due ? ` · ${due} due` : ''}</a>
     ${decks.length === 0 ? `<div class="panel"><b>Add your first deck</b><p class="muted small">Import an Anki .apkg file. Until then, the gate asks quick mental-math questions.</p><a class="btn block" href="#/decks">Import a deck</a></div>` : ''}
-    ${!configured ? `<div class="panel"><b>Set up the app lock</b><p class="muted small">A 5-minute Shortcuts setup makes Instagram, TikTok and others send you here first.</p><a class="btn block" href="#/setup">Set up blocking</a></div>` : `<p style="text-align:center"><a class="small" href="#/setup">Blocking setup guide</a></p>`}
+    ${NATIVE ? `<a class="btn block" href="#/lock" style="margin-top:12px">🔒 Choose apps to lock</a>` : !configured ? `<div class="panel"><b>Set up the app lock</b><p class="muted small">A 5-minute Shortcuts setup makes Instagram, TikTok and others send you here first.</p><a class="btn block" href="#/setup">Set up blocking</a></div>` : `<p style="text-align:center"><a class="small" href="#/setup">Blocking setup guide</a></p>`}
   `;
 }
 
@@ -345,7 +351,7 @@ async function pageGate(params, view) {
   const s = await settings();
   const app = params.get('app') || '';
   const until = await kvGet('unlockedUntil', 0);
-  if (until > Date.now() && !params.get('again')) {
+  if (until > Date.now() && !params.get('again') && !NATIVE) {
     return showUnlocked(view, app, s, Math.ceil((until - Date.now()) / 60000), true);
   }
   view.innerHTML = h`<div class="gate-head"><div class="lock">🔒</div><h1 style="font-size:22px">Answer ${s.requiredCorrect === 1 ? 'one card' : `${s.requiredCorrect} cards`} to open ${esc(appLabel(app))}</h1></div><div id="session"></div>
@@ -357,6 +363,7 @@ async function pageGate(params, view) {
     onComplete: async () => {
       await recordUnlock(app);
       await kvSet('unlockedUntil', Date.now() + s.unlockMinutes * 60000);
+      native({ type: 'unlocked', minutes: s.unlockMinutes });
       showUnlocked(view, app, s, s.unlockMinutes, false);
     },
   });
@@ -368,6 +375,15 @@ function unlockUrl(app, minutes, s) {
 }
 
 function showUnlocked(view, app, s, minutes, already) {
+  if (NATIVE) {
+    view.innerHTML = h`<div class="unlocked">
+      <div class="big">🔓</div>
+      <h1>${already ? 'Still unlocked' : 'Unlocked'}</h1>
+      <p class="muted">Your apps are open for ${minutes} minute${minutes === 1 ? '' : 's'}. Swipe back to where you were.</p>
+      <a class="btn block" style="margin-top:20px" href="#/study">Keep studying instead</a>
+    </div>`;
+    return;
+  }
   view.innerHTML = h`<div class="unlocked">
     <div class="big">🔓</div>
     <h1>${already ? 'Still unlocked' : 'Unlocked'}</h1>
@@ -481,20 +497,21 @@ async function pageSettings(_params, view) {
       </select></label>
       <label class="field"><span>New cards per day</span><input type="number" min="0" max="500" data-k="newPerDay" data-num value="${s.newPerDay}"></label>
       <label class="field"><span>Target recall (FSRS desired retention)</span><select data-k="retention" data-num>${[0.8, 0.85, 0.9, 0.95].map((r) => opt(r, s.retention, `${Math.round(r * 100)}%`)).join('')}</select></label>
-      <label class="field"><span>Unlock shortcut name</span><input type="text" data-k="unlockShortcut" value="${esc(s.unlockShortcut)}"></label>
+      ${NATIVE ? '' : `<label class="field"><span>Unlock shortcut name</span><input type="text" data-k="unlockShortcut" value="${esc(s.unlockShortcut)}"></label>`}
     </div>
     <h2>Backup</h2>
     <div class="panel">
       <p class="muted small">Safari keeps your data on this phone only. Export a backup now and then. To restore, import your .apkg decks again, then the backup.</p>
       <div class="row" style="margin-top:10px"><button class="grow" id="export">Export backup</button><label class="btn grow">Restore<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
     </div>
-    <p style="text-align:center"><a href="#/setup">Blocking setup guide</a></p>
+    <p style="text-align:center"><a href="#/setup">${NATIVE ? 'App lock settings' : 'Blocking setup guide'}</a></p>
   `;
   view.querySelectorAll('[data-k]').forEach((el) =>
     el.addEventListener('change', async () => {
       let v = el.value;
       if ('num' in el.dataset) v = Number(v);
       await kvSet(el.dataset.k, v);
+      if (el.dataset.k === 'unlockMinutes') native({ type: 'setUnlockMinutes', minutes: v });
       toast('Saved');
     }),
   );
@@ -532,6 +549,7 @@ async function pageSettings(_params, view) {
 }
 
 async function pageSetup(_params, view) {
+  if (NATIVE) return pageLock(null, view);
   const s = await settings();
   const base = `${location.origin}${location.pathname}`;
   const gateUrl = `${base}#/gate?app=`;
@@ -599,7 +617,13 @@ async function pageSetup(_params, view) {
 
 // ---- router -------------------------------------------------------------------
 
-const ROUTES = { '': pageHome, study: pageStudy, gate: pageGate, decks: pageDecks, starred: pageStarred, settings: pageSettings, setup: pageSetup };
+async function pageLock(_params, view) {
+  native({ type: 'openLockSettings' });
+  history.replaceState(null, '', '#/');
+  return pageHome(null, view);
+}
+
+const ROUTES = { lock: pageLock, '': pageHome, study: pageStudy, gate: pageGate, decks: pageDecks, starred: pageStarred, settings: pageSettings, setup: pageSetup };
 
 async function route() {
   const raw = location.hash.replace(/^#\/?/, '');
