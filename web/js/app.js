@@ -17,7 +17,8 @@ const DEFAULTS = {
   answerMode: 'auto',
   newPerDay: 20,
   retention: 0.9,
-  unlockShortcut: 'Study Unlock',
+  unlockShortcut: 'Study Gate',
+  myApps: 'instagram, tiktok, youtube',
 };
 
 const APP_SCHEMES = {
@@ -342,7 +343,7 @@ async function pageHome(_params, view) {
     ${st.accuracy !== null ? `<p class="muted small" style="text-align:center">${st.accuracy}% correct today</p>` : ''}
     <a class="btn primary block" href="#/study" style="margin-top:12px">Study now${due ? ` · ${due} due` : ''}</a>
     ${decks.length === 0 ? `<div class="panel"><b>Add your first deck</b><p class="muted small">Import an Anki .apkg file. Until then, the gate asks quick mental-math questions.</p><a class="btn block" href="#/decks">Import a deck</a></div>` : ''}
-    ${NATIVE ? `<a class="btn block" href="#/lock" style="margin-top:12px">🔒 Choose apps to lock</a>` : !configured ? `<div class="panel"><b>Set up the app lock</b><p class="muted small">A 5-minute Shortcuts setup makes Instagram, TikTok and others send you here first.</p><a class="btn block" href="#/setup">Set up blocking</a></div>` : `<p style="text-align:center"><a class="small" href="#/setup">Blocking setup guide</a></p>`}
+    ${NATIVE ? `<a class="btn block" href="#/lock" style="margin-top:12px">🔒 Choose apps to lock</a>` : !configured ? `<div class="panel"><b>Set up the app lock</b><p class="muted small">A 2-minute setup makes Instagram, TikTok and others send you here first.</p><a class="btn block" href="#/setup">Set up blocking</a></div>` : `<p style="text-align:center"><a class="small" href="#/setup">Blocking setup guide</a></p>`}
   `;
 }
 
@@ -369,9 +370,13 @@ async function pageGate(params, view) {
   });
 }
 
+function appScheme(app) {
+  if (!app) return '';
+  return app.includes('://') ? app : APP_SCHEMES[app.toLowerCase()] || `${app.toLowerCase()}://`;
+}
+
 function unlockUrl(app, minutes, s) {
-  const target = app ? (app.includes('://') ? app : APP_SCHEMES[app.toLowerCase()] || `${app.toLowerCase()}://`) : '';
-  return `shortcuts://run-shortcut?name=${encodeURIComponent(s.unlockShortcut)}&input=text&text=${encodeURIComponent(`${minutes}\n${target}`)}`;
+  return `shortcuts://run-shortcut?name=${encodeURIComponent(s.unlockShortcut)}&input=text&text=${encodeURIComponent(`unlock\n${minutes}\n${appScheme(app)}`)}`;
 }
 
 function showUnlocked(view, app, s, minutes, already) {
@@ -384,12 +389,16 @@ function showUnlocked(view, app, s, minutes, already) {
     </div>`;
     return;
   }
+  const apps = app ? [app] : String(s.myApps).split(',').map((a) => a.trim().toLowerCase()).filter(Boolean);
   view.innerHTML = h`<div class="unlocked">
     <div class="big">🔓</div>
     <h1>${already ? 'Still unlocked' : 'Unlocked'}</h1>
-    <p class="muted">${esc(appLabel(app))} is open for ${minutes} minute${minutes === 1 ? '' : 's'}. Then the gate comes back.</p>
-    <a class="btn primary block" style="margin-top:22px" href="${esc(unlockUrl(app, minutes, s))}">Open ${esc(appLabel(app))}</a>
-    <p class="muted small" style="margin-top:14px">Safari may ask to open Shortcuts. Tap Open.</p>
+    <p class="muted">Your apps are open for ${minutes} minute${minutes === 1 ? '' : 's'}. Then the gate comes back.</p>
+    <div class="options" style="margin-top:22px">
+      ${apps.map((a, i) => `<a class="btn ${i === 0 ? 'primary' : ''} block" href="${esc(unlockUrl(a, minutes, s))}">Open ${esc(appLabel(a))}</a>`).join('')}
+      <a class="btn block" href="${esc(unlockUrl('', minutes, s))}">Just unlock</a>
+    </div>
+    <p class="muted small" style="margin-top:14px">If your browser asks to open Shortcuts, tap Open.</p>
     <a class="btn block" style="margin-top:20px" href="#/study">Keep studying instead</a>
   </div>`;
 }
@@ -550,65 +559,38 @@ async function pageSettings(_params, view) {
 
 async function pageSetup(_params, view) {
   if (NATIVE) return pageLock(null, view);
-  const s = await settings();
-  const base = `${location.origin}${location.pathname}`;
-  const gateUrl = `${base}#/gate?app=`;
-  const copy = (text) => `<div class="copy"><code>${esc(text)}</code><button data-copy="${esc(text)}">Copy</button></div>`;
+  const shortcutFile = new URL('StudyGate.shortcut', location.href.split('#')[0]).href;
   view.innerHTML = h`
     <h1>Blocking setup</h1>
-    <p class="muted">iPhone Shortcuts sends you here whenever you open a distracting app. After you answer, the app opens freely for ${s.unlockMinutes} minutes. Takes about 5 minutes once.</p>
+    <p class="muted">Two steps, about two minutes. Do this on your iPhone.</p>
 
-    <h2>1. “Study Unlock” shortcut</h2>
-    <div class="panel"><ol class="steps">
-      <li>Open <b>Shortcuts</b>, tap <b>+</b>, name it <b>${esc(s.unlockShortcut)}</b>.</li>
-      <li>Add <b>Split Text</b>. Set the text to <b>Shortcut Input</b>, split by <b>New Lines</b>. (If Shortcut Input isn't offered, open the shortcut's ⓘ details and turn on <b>Show in Share Sheet</b>, then pick it.)</li>
-      <li>Add <b>Get Item from List</b>: <b>First Item</b> from <b>Split Text</b>.</li>
-      <li>Add <b>Adjust Date</b>: <b>Add</b> <i>Item from List</i> <b>minutes</b> to <b>Current Date</b>.</li>
-      <li>Add <b>Format Date</b>: <b>Adjusted Date</b>, format <b>ISO 8601</b>, include time.</li>
-      <li>Add <b>Save File</b>: save <b>Formatted Date</b>. Turn off <b>Ask Where to Save</b>. Folder: <b>Shortcuts</b>. Subpath: ${copy('gate/unlock-until.txt')} Turn on <b>Overwrite If File Exists</b>.</li>
-      <li>Add <b>Get Item from List</b>: <b>Last Item</b> from <b>Split Text</b>.</li>
-      <li>Add <b>If</b>: <i>Item from List</i> <b>has any value</b>. Inside it add <b>Open URLs</b> with <i>Item from List</i>. Leave Otherwise empty.</li>
-    </ol>
-    <a class="btn block" href="${esc(`shortcuts://run-shortcut?name=${encodeURIComponent(s.unlockShortcut)}&input=text&text=${encodeURIComponent(`0\n${base}#/setup`)}`)}">Test it (should bounce back here)</a>
+    <h2>1. Add the shortcut</h2>
+    <div class="panel">
+      <a class="btn primary block" href="${esc(shortcutFile)}">Get the Study Gate shortcut</a>
+      <p class="muted small" style="margin-top:10px">It opens in Shortcuts. Tap <b>Add Shortcut</b>.</p>
     </div>
 
-    <h2>2. “Study Gate” shortcut</h2>
+    <h2>2. Make one automation</h2>
     <div class="panel"><ol class="steps">
-      <li>New shortcut named <b>Study Gate</b>.</li>
-      <li>Add <b>Get File from Folder</b>: folder <b>Shortcuts</b>, path ${copy('gate/unlock-until.txt')} Turn off <b>Error If Not Found</b>.</li>
-      <li>Add <b>Get Dates from Input</b> with that <b>File</b>.</li>
-      <li>Add <b>If</b>: <b>Dates</b> <b>is after</b> <b>Current Date</b>. Leave that branch empty (you're still unlocked).</li>
-      <li>In <b>Otherwise</b>, add <b>Text</b> with ${copy(gateUrl)} then tap after it and insert the <b>Shortcut Input</b> variable.</li>
-      <li>Below the Text (still in Otherwise), add <b>Open URLs</b> with <b>Text</b>.</li>
-    </ol></div>
+      <li>In <b>Shortcuts</b>, tap <b>Automation</b> at the bottom, then <b>+</b>.</li>
+      <li>Tap <b>App</b>. Tap <b>Choose</b> and tick every app you want locked (Instagram, TikTok…). Tap Done.</li>
+      <li>Leave <b>Is Opened</b> ticked, pick <b>Run Immediately</b>, tap <b>Next</b>.</li>
+      <li>Tap <b>Study Gate</b> in the list (or search for it). Tap <b>Done</b>.</li>
+    </ol>
+    <p class="muted small">Now opening one of those apps brings you here first. After a right answer, tap the app's button to jump back in.</p>
+    </div>
 
-    <h2>3. One automation per app</h2>
-    <div class="panel"><ol class="steps">
-      <li>In Shortcuts, go to <b>Automation</b> › <b>+</b> › <b>App</b>.</li>
-      <li>Choose one app, e.g. Instagram. Tick <b>Is Opened</b>, choose <b>Run Immediately</b>, turn off <b>Notify When Run</b>. Tap Next › New Blank Automation.</li>
-      <li>Add <b>Text</b> with the app's name in lowercase, e.g. <code>instagram</code>.</li>
-      <li>Add <b>Run Shortcut</b> › <b>Study Gate</b>, and set its input to that <b>Text</b>.</li>
-      <li>Repeat for each app. Names that reopen the app automatically: ${Object.keys(APP_SCHEMES).map((k) => `<code>${k}</code>`).join(' ')}.</li>
-    </ol></div>
-
-    <h2>4. Make it stick</h2>
-    <div class="panel small"><ul>
-      <li>Open this page in <b>Safari</b> (not a private tab). The gate opens here, and your decks live in Safari's storage.</li>
-      <li>Import a deck on the Decks tab.</li>
-      <li>Optional: <b>Share › Add to Home Screen</b> for quick study sessions. The gate itself always opens in Safari.</li>
-    </ul></div>
-    <button class="primary block" id="done">I've set it up</button>
+    <h2>Your apps</h2>
+    <div class="panel">
+      <label class="field" style="margin-top:0"><span>Buttons shown after you unlock</span><input type="text" id="myApps" value="${esc((await settings()).myApps)}"></label>
+      <p class="muted small">Comma-separated. Known names: ${Object.keys(APP_SCHEMES).map((k) => `<code>${k}</code>`).join(' ')}</p>
+    </div>
+    <button class="primary block" id="done">Done</button>
   `;
-  view.querySelectorAll('[data-copy]').forEach((b) =>
-    b.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(b.dataset.copy);
-        toast('Copied');
-      } catch {
-        toast('Copy failed. Long-press to copy.');
-      }
-    }),
-  );
+  view.querySelector('#myApps').addEventListener('change', async (e) => {
+    await kvSet('myApps', e.target.value);
+    toast('Saved');
+  });
   view.querySelector('#done').addEventListener('click', async () => {
     await kvSet('setupDone', true);
     location.hash = '#/';

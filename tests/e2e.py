@@ -83,7 +83,7 @@ with sync_playwright() as p:
     shot(page, "06-unlocked")
     href = page.get_attribute(".unlocked a.btn.primary", "href")
     print("unlock link:", href)
-    assert href.startswith("shortcuts://run-shortcut?name=Study%20Unlock&input=text&text=5%0Ainstagram%3A%2F%2F"), href
+    assert href.startswith("shortcuts://run-shortcut?name=Study%20Gate&input=text&text=unlock%0A5%0Ainstagram%3A%2F%2F"), href
 
     # Reopening the gate while unlocked shows 'Still unlocked'
     page.goto(BASE + "#/")

@@ -1,5 +1,5 @@
 // Offline cache for the app shell. Bump VERSION when files change.
-const VERSION = 'study-gate-v1';
+const VERSION = 'study-gate-v2';
 const FILES = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/apkg.js', 'js/db.js', 'js/importer.js', 'js/protobuf.js', 'js/queue.js', 'js/quiz.js', 'js/render.js', 'js/sched.js',

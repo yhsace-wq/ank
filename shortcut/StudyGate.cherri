@@ -1,0 +1,49 @@
+#define name Study Gate
+#define color blue
+#define glyph lock
+#define inputs text
+#define from sharesheet
+
+#include 'actions/text'
+#include 'actions/calendar'
+#include 'actions/documents'
+#include 'actions/web'
+
+// Run by the app automation (no input): if not unlocked, open the study gate.
+// Run by the study page after a correct answer (input "unlock\n<minutes>\n<app url>"): unlock.
+
+@input = "{ShortcutInput}"
+
+if @input contains "unlock" {
+    @parts = splitText(@input)
+    @minutes = getListItem(@parts, 2)
+    @until = adjustDate(CurrentDate, "Add", qty(@minutes, "min"))
+    @stamp = rawAction("is.workflow.actions.format.date", {
+        "WFDate": "{@until}",
+        "WFDateFormatStyle": "ISO 8601",
+        "WFISO8601IncludeTime": true
+    })
+    saveFile("gate/unlock-until.txt", @stamp, true)
+    @last = getLastItem(@parts)
+    @url = "{@last}"
+    if @url contains "://" {
+        openURL(@url)
+    }
+} else {
+    @file = rawAction("is.workflow.actions.documentpicker.open", {
+        "WFGetFilePath": "gate/unlock-until.txt",
+        "WFFileErrorIfNotFound": false,
+        "WFShowFilePicker": false
+    })
+    @saved = getText(@file)
+    @locked = "yes"
+    if @saved {
+        @expires = date("{@saved}")
+        if @expires > CurrentDate {
+            @locked = "no"
+        }
+    }
+    if @locked == "yes" {
+        openURL("https://yhsace-wq.github.io/ank/web/#/gate")
+    }
+}

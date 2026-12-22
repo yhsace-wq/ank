@@ -20,16 +20,21 @@ Answer one Anki card before Instagram, TikTok or any other app opens. A free, pe
 
 ```
 Open Instagram
-   └─ Automation "When Instagram is opened" → runs "Study Gate" with input "instagram"
+   └─ Automation "When any of these apps is opened" → runs the "Study Gate" shortcut
          └─ reads Shortcuts/gate/unlock-until.txt
                ├─ still unlocked → nothing happens, you scroll
-               └─ locked → opens  https://<your-site>/#/gate?app=instagram  in Safari
-                     └─ you answer → "Open Instagram" button →
-                        shortcuts://run-shortcut?name=Study Unlock&input=text&text=5\ninstagram://
-                           └─ "Study Unlock" writes now+5 min to unlock-until.txt, opens Instagram
+               └─ locked → opens the gate page (#/gate) in your browser
+                     └─ you answer, tap "Open Instagram" →
+                        shortcuts://run-shortcut?name=Study Gate&input=text&text=unlock\n5\ninstagram://
+                           └─ the same shortcut writes now+5 min to unlock-until.txt and opens Instagram
 ```
 
-The step-by-step Shortcuts guide is inside the app at `#/setup`, with copy buttons and your site's URL filled in.
+Setup is two steps (guide in the app at `#/setup`): add the ready-made shortcut, then make one automation.
+
+The shortcut's source is `shortcut/StudyGate.cherri`, compiled with [Cherri](https://github.com/electrikmilk/cherri)
+(`cherri StudyGate.cherri --skip-sign`) and signed on a Mac:
+`shortcuts sign --mode anyone --input StudyGate-unsigned.shortcut --output StudyGate.shortcut`.
+The gate page's address is written into the shortcut, so change it there if the site moves.
 
 This is a softer lock than Apple's Screen Time API: you could turn the automation off. The real OS-level block needs the Family Controls entitlement, which Apple only gives to paid developer accounts ($99/year). The app's quiz and import code doesn't depend on how the gating happens, so a native Screen Time layer could wrap it later.
 
