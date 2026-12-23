@@ -559,15 +559,15 @@ async function pageSettings(_params, view) {
 
 async function pageSetup(_params, view) {
   if (NATIVE) return pageLock(null, view);
-  const shortcutFile = new URL('StudyGate.shortcut', location.href.split('#')[0]).href;
   view.innerHTML = h`
     <h1>Blocking setup</h1>
     <p class="muted">Two steps, about two minutes. Do this on your iPhone.</p>
 
     <h2>1. Add the shortcut</h2>
     <div class="panel">
-      <a class="btn primary block" href="${esc(shortcutFile)}">Get the Study Gate shortcut</a>
-      <p class="muted small" style="margin-top:10px">It opens in Shortcuts. Tap <b>Add Shortcut</b>.</p>
+      <p>On your Mac, open the <b>study-gate-signing</b> folder on the Desktop and right-click <b>StudyGate.shortcut</b> (not the “unsigned” one). Choose <b>Share</b> › <b>AirDrop</b> and pick your iPhone.</p>
+      <p>On the iPhone, accept it and tap <b>Add Shortcut</b>.</p>
+      <p>Then run <b>Study Gate</b> once in the Shortcuts app and tap <b>Always Allow</b> if it asks.</p>
     </div>
 
     <h2>2. Make one automation</h2>
